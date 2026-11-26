@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.0.10
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.0.12
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -11,13 +11,13 @@ ENV \
     S6_SERVICES_GRACETIME=25000
 
 # Setup base
-ARG ZWAVE_JS_UI_VERSION="11.25.2"
+ARG ZWAVE_JS_UI_VERSION="11.27.0"
 RUN \
     apk add --no-cache \
         eudev=3.2.14-r6 \
         libusb=1.0.30-r0 \
-        nginx=1.30.6-r0 \
-        nodejs=24.22.1-r1 \
+        nginx=1.30.7-r0 \
+        nodejs=24.22.3-r0 \
         npm=11.12.1-r0 \
     \
     && npm install \
