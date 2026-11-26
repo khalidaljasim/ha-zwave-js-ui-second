@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+import re
 import yaml
 
 ADDON_DIR = Path("zwave-js-ui-second")
@@ -46,3 +47,9 @@ cfg["ports_description"]["8091/tcp"] = (
 
 with CONFIG_FILE.open("w", encoding="utf-8") as file:
     yaml.safe_dump(cfg, file, sort_keys=False)
+
+# Alpine stable repositories replace old package revisions; keep nginx installable.
+dockerfile = ADDON_DIR / "Dockerfile"
+source = dockerfile.read_text(encoding="utf-8")
+source = re.sub(r"(?m)^(\s*)nginx=[^\s\\]+(?=\s|$)", r"\1nginx", source)
+dockerfile.write_text(source, encoding="utf-8")
